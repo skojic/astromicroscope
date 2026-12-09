@@ -32,7 +32,8 @@ The website lives in `site/` (an Astro project). A module changes only the paths
 | `site/src/components/ui/` | M00 | shared buttons, links, cards from the brand kit; others request additions |
 | `site/src/content/articles/`, `horoscope/`, `pages/` | M02 (import), then M06 / M07 / M10 | |
 | `site/src/content/**/en/` | M14 | English files mirror the Serbian ones |
-| `site/src/data/courses.*`, `products.*` | M08 | |
+| `site/src/data/courses.*` | M08 | |
+| `site/src/data/products.*`, `site/src/components/sections/products/` | M15 | guides and e-books sold through Gumroad (D64) |
 | `site/src/data/analyses.*` | M09 | |
 | `site/src/data/videos.*` | M11 | generated at build time |
 | `site/src/pages/` | per route, see section 4 | one file per route group, owned by its module |
@@ -97,6 +98,7 @@ Placeholders are written as `[placeholder]`; the content gate fails while any re
 | `/analize/**`, `/en/analyses/**` | M09 |
 | `/o-meni/`, `/kontakt/` and English pairs (`/privatnost/`, `/uslovi/`, `/kolacici/` removed by D33) | M10 |
 | `/video/**`, `/en/videos/**` | M11 |
+| `/proizvodi/**`, `/en/products/**` | M15 |
 | `404` (both languages) | M03 |
 | `sitemap.xml`, `robots.txt`, redirects file | M04 (redirects from old URLs: M13) |
 

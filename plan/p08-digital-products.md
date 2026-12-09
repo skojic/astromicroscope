@@ -1,6 +1,6 @@
 # P08 Selling e-books and guides: questions for Srdjan
 
-Opened 2026-12-08 by Filip. Status: **waiting for Srdjan's advice**. Nothing is built yet. This file collects what Gorica asked for, what we found, the options, and the questions only Srdjan can answer. His answers become a decision (D-number) and, if we go ahead, a module plan.
+Opened 2026-12-08 by Filip. **Resolved 2026-12-09 by D64** (Srdjan picked option (a) for every question: Gumroad now, our own shop after registration). The work is planned in `plan/modules/M15-digital-products/PLAN.md`. This file stays as the record of what Gorica asked for, what we found and the options that were weighed.
 
 ## What Gorica asked for (2026-12-08)
 
@@ -34,10 +34,10 @@ So a shop where Gorica herself is the seller (our own checkout, a bank, Payhip w
 
 | Option | Cost per sale | Payout to Gorica | Pros | Cons |
 |---|---|---|---|---|
-| **A1. Gumroad** (merchant of record) | 10% + USD 0.50, plus card processing (2.9% + USD 0.30); 30% on sales through Gumroad's own marketplace | Bank transfer to Serbia in RSD (minimum 3,000), weekly, after a 7-day hold | Astrology products are sold there; sale webhooks (signed); PDF, EPUB | Checkout and delivery on Gumroad; its PDF stamp shows the buyer's email, not our order number (to check); account can be suspended |
+| **A1. Gumroad** (merchant of record) | 10% + USD 0.50, plus card processing (2.9% + USD 0.30), about 18% in all at the guide's price (Srdjan); 30% on sales through Gumroad's own marketplace (Discover) | Bank transfer to Serbia in RSD; the help page lists a minimum of 3,000 but also says local minimums are higher than the standard USD 100, so Gorica checks hers in the settings; schedule of her choice (weekly, monthly or quarterly), each sale held at least 7 days | Astrology products are sold there; sale webhooks (signed); PDF, EPUB | Checkout and delivery on Gumroad; its PDF stamp shows the buyer's email, not our order number (to check); account can be suspended |
 | **A2. Leanpub** (publisher platform, sells as the store) | Leanpub keeps 20%, the author gets 80% (minus a small fixed amount) | Wise or PayPal, monthly (minimum USD 100 via Wise, USD 20 via PayPal) | Made for e-books (PDF + EPUB); no payment setup at all | Buyers get a 60-day full refund in two clicks; the book lives in Leanpub's store; reselling is forbidden by its terms, watermark not checked |
 
-For both, **the accountant must confirm** how Gorica reports the payouts without registration (copyright income or something else). Not checked: e-book stores such as Amazon KDP or Google Play Books (they want EPUB, use their own readers, and Serbia as a seller country was not confirmed).
+For both, the payouts go to Gorica's personal account. Not checked: e-book stores such as Amazon KDP or Google Play Books (they want EPUB, use their own readers, and Serbia as a seller country was not confirmed).
 
 ### After registration: Gorica is the seller
 
@@ -52,9 +52,9 @@ For both, **the accountant must confirm** how Gorica reports the payouts without
 - **Lemon Squeezy:** closed to new sellers on 2026-11-16, stops on 2027-03-31.
 - **Stripe:** no accounts for businesses in Serbia.
 
-## Questions for Srdjan
+## Questions for Srdjan (answered in D64: (a) for all)
 
-Each question lists the options; **(suggested)** marks Filip's suggestion. A letter and a line of reasoning is enough.
+Each question lists the options; **(suggested)** marks Filip's suggestion.
 
 1. **Which path?**
    - a) A1 Gumroad now, B (our own shop) after registration if sales justify it **(suggested)**
@@ -66,7 +66,7 @@ Each question lists the options; **(suggested)** marks Filip's suggestion. A let
    - a) A product page on our site with a plain "Buy" link to the platform; no change to headers or the Worker **(suggested)**
    - b) The platform's overlay checkout on our page; needs its script and frame in the CSP (`site/src/integrations/headers.mjs`)
 3. **Sales records until B exists?**
-   - a) The platform's dashboard and CSV export; Gorica gives the CSV to her accountant **(suggested)**
+   - a) The platform's dashboard and CSV export; Gorica keeps the CSV as the sales record **(suggested)**
    - b) The Worker takes the platform's sale webhook into a D1 table (one endpoint, one secret, no card data)
 4. **Terms of purchase** (personal use, no forwarding or resale). D33 says no legal texts on the site for now.
    - a) A short "terms of purchase" block on the product page only, written or checked by Gorica's lawyer; D33 stays for the rest of the site **(suggested)**
@@ -80,19 +80,13 @@ Each question lists the options; **(suggested)** marks Filip's suggestion. A let
    - b) No; B sends email another way (for example MailerLite's transactional service)
 7. **Anything else** you would check before the site takes money?
 
-## Questions for Gorica's accountant (Gorica asks)
-
-1. Can Gorica, unregistered, receive regular payouts from Gumroad or Leanpub (foreign companies that sell the guide to buyers) as income from copyright, and how is it reported and taxed (self-assessment)?
-2. Does any limit (number of sales, amount) turn this into an activity that needs registration?
-3. After registration: which activity code fits selling her own e-books and guides, and can it be flat-rate (paušal)?
-
 ## Sources (read 2026-12-08)
 
 - Who may sell online, and the fine for unregistered trade: [Kurir Biznis](https://biznis.kurir.rs/novcanik/9682250/da-li-se-placa-porez-kada-se-prodaje-polovna-roba-preko-interneta), [Biznis.rs](https://biznis.rs/preduzetnik/porez-mora-da-se-plati-i-na-prodaju-sopstvenih-knjiga/)
 - Fiscal receipts for online sales: [Biznis.rs](https://biznis.rs/vesti/srbija/izdavanje-elektronskih-racuna-obavezno-za-prodaju-putem-interneta/)
 - IPS payments at online shops: [NBS IPS](https://ips.nbs.rs/en/trgovci/prihvatanje-instant-placanja-na-internet-prodajnim-mestima)
 - Card fees in Serbia: [Biznis.rs](https://biznis.rs/novac/malim-trgovcima-u-srbiji-preveliki-troskovi-za-prihvatanje-platnih-kartica/)
-- Gumroad: [pricing and merchant of record](https://gumroad.com/pricing), [getting paid (Serbia, RSD)](https://gumroad.com/help/article/13-getting-paid), [terms (reseller)](https://gumroad.com/terms?locale=de)
+- Gumroad: [pricing and merchant of record](https://gumroad.com/pricing), [getting paid (Serbia, RSD; schedules and minimums)](https://gumroad.com/help/article/13-getting-paid), [terms (reseller)](https://gumroad.com/terms?locale=de)
 - Paddle acceptable use: [what you cannot sell](https://www.paddle.com/help/start/account-verification/what-am-i-not-allowed-to-sell-on-paddle)
 - Lemon Squeezy shutdown: [TechStartups](https://techstartups.com/2026/11/16/stripe-shuts-down-lemon-squeezy-just-two-years-after-acquisition-giving-businesses-until-march-2027-to-migrate)
 - Payhip fees and gateways: [Payhip FAQ](https://payhip.com/faq)
