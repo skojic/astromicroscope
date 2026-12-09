@@ -32,6 +32,10 @@
 /site/src/i18n/learn.*
 /site/src/i18n/analyses.*
 /site/src/i18n/about.*
+/site/src/i18n/products.*
+/site/src/components/sections/products/
+/site/src/pages/proizvodi/
+/site/src/pages/en/products/
 /plan/modules/M02-content-migration/REPORT.md
 /plan/modules/M06-articles/REPORT.md
 /plan/modules/M08-education/REPORT.md
@@ -39,6 +43,7 @@
 /plan/modules/M10-about-contact-legal/REPORT.md
 /plan/modules/M14-translation/REPORT.md
 /plan/modules/M14-translation/glossary.md
+/plan/modules/M15-digital-products/REPORT.md
 /docs/sadrzaj/
 # Every work session updates these two (rule 5 of AGENTS.md); `npm run check:docs` (a local command since D56) keeps them consistent.
 /status/STATUS.md
