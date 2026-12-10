@@ -1,10 +1,11 @@
 ---
 // M08-02: the education hub (`/edukacija/`, `/en/learn/`), one body for both languages: free learning (articles,
-// videos, horoscope) + a clear 2027-course waitlist CTA.
+// videos, horoscope), the digital products (M15) and a clear 2027-course waitlist CTA.
 import Page from '../../../layouts/Page.astro';
 import { t, type Lang } from '../../../i18n/core';
 import { learnStrings, shellStrings } from '../../../i18n/strings';
 import { pathFor } from '../../../i18n/routes';
+import { PRODUCTS_PATHS } from '../../../data/products';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -25,6 +26,12 @@ const description = t(learnStrings, 'hubMeta', lang);
           <li><a class="card" href={pathFor('videos', lang)}><h3>{t(learnStrings, 'videosLink', lang)}</h3><p>{t(learnStrings, 'videosDesc', lang)}</p></a></li>
           <li><a class="card" href={pathFor('horoscope', lang)}><h3>{t(learnStrings, 'horoscopeLink', lang)}</h3><p>{t(learnStrings, 'horoscopeDesc', lang)}</p></a></li>
         </ul>
+      </section>
+
+      <section class="block products" aria-labelledby="products-title">
+        <h2 id="products-title">{t(learnStrings, 'productsTitle', lang)}</h2>
+        <p>{t(learnStrings, 'productsIntro', lang)}</p>
+        <a class="btn" href={PRODUCTS_PATHS[lang]}>{t(learnStrings, 'productsLink', lang)}</a>
       </section>
 
       <section class="block waitlist" aria-labelledby="waitlist-title">

@@ -5,7 +5,7 @@
   "freeTitle": { "sr": "Besplatno učenje", "en": "Free learning" },
   "freeIntro": { "sr": "Počni odmah — tekstovi, video lekcije i godišnji horoskop.", "en": "Start now — articles, video lessons and the yearly horoscope." },
   "coursesTitle": { "sr": "Kursevi kreću 2027.", "en": "Courses start in 2027." },
-  "coursesIntro": { "sr": "Edukativni programi u malim grupama, snimljeni kursevi i digitalni proizvodi. Prijavi se na listu čekanja i javićemo ti prvi.", "en": "Group programs, recorded courses and digital products. Join the waitlist and we'll let you know first." },
+  "coursesIntro": { "sr": "Edukativni programi u malim grupama i snimljeni kursevi. Prijavi se na listu čekanja i javićemo ti prvi.", "en": "Group programs and recorded courses. Join the waitlist and we'll let you know first." },
   "waitlistBtn": { "sr": "Prijavi se na listu čekanja", "en": "Join the waitlist" },
   "consent": { "sr": "Slažem se da Astromicroscope koristi moju adresu za listu čekanja za kurseve. Mogu da se odjavim u svakom trenutku.", "en": "I agree to Astromicroscope using my address for the course waitlist. I can unsubscribe at any time." },
   "articlesLink": { "sr": "Čitaj tekstove", "en": "Read the articles" },
@@ -13,5 +13,8 @@
   "horoscopeLink": { "sr": "Godišnji horoskop", "en": "Yearly horoscope" },
   "articlesDesc": { "sr": "Goričini autorski tekstovi o planetama, tranzitima i astrološkom metodu.", "en": "Gorica's writing on planets, transits and the astrological method." },
   "videosDesc": { "sr": "Besplatne video lekcije na YouTube-u.", "en": "Free video lessons on YouTube." },
+  "productsTitle": { "sr": "Za preuzimanje", "en": "To download" },
+  "productsIntro": { "sr": "Goričini vodiči i priručnici u PDF formatu, za ekran ili štampu. Prvi je astrološki vodič za 2027. godinu.", "en": "Gorica's guides and handbooks as PDF, for screen or print. The first is her astrological guide to 2027." },
+  "productsLink": { "sr": "Pogledaj ponudu", "en": "See the guides" },
   "horoscopeDesc": { "sr": "Godišnji horoskop za svih 12 znakova.", "en": "Yearly horoscope for all 12 signs." }
 }

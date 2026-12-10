@@ -1,0 +1,85 @@
+---
+// M15-05: one page per product (`/proizvodi/<id>/`, `/en/products/<id>/`), one body for both languages: cover, Gorica's
+// description, what is inside, who it is for, format, the "Buy" link to Gumroad (no price, D50; no script, D64) and the
+// terms of purchase (an exception to D33 for product pages, D64).
+import { Image, getImage } from 'astro:assets';
+import Page from '../../../layouts/Page.astro';
+import { t, type Lang } from '../../../i18n/core';
+import { productStrings } from '../../../i18n/products';
+import { products, PRODUCTS_PATHS, productPath } from '../../../data/products';
+import cover from './u-ritmu-vremena-2027-naslovna.jpg';
+import share from './u-ritmu-vremena-2027-share.jpg';
+
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const p = products.find((x) => x.id === id);
+if (!p) throw new Error(`Missing product: ${id}`);
+const paths = { sr: productPath('sr', id), en: productPath('en', id) };
+const og = await getImage({ src: share, width: 1200, format: 'jpg' });
+const hub = t(productStrings, 'hubTitle', lang);
+---
+<Page lang={lang} title={p.name[lang]} description={p.description[lang]} translationKey={`product-${id}`} breadcrumbs={[{ name: hub, url: PRODUCTS_PATHS[lang] }, { name: p.name[lang], url: paths[lang] }]} paths={paths} image={og.src} imageAlt={t(productStrings, 'coverAlt', lang)}>
+  <article class="product">
+    <div class="container">
+      <div class="top">
+        <div class="cover">
+          <Image src={cover} alt={t(productStrings, 'coverAlt', lang)} width={420} loading="eager" />
+        </div>
+        <div class="lead">
+          <h1>{p.name[lang]}</h1>
+          <p class="tagline">{p.tagline[lang]}</p>
+          {p.intro[lang].map((para) => <p>{para}</p>)}
+          <p class="format"><strong>{t(productStrings, 'formatLabel', lang)}:</strong> {p.format[lang]}</p>
+          <p class="buy"><a class="btn" href={p.gumroadUrl} rel="noopener">{t(productStrings, 'buyBtn', lang)}</a></p>
+          <p class="note">{t(productStrings, 'buyNote', lang)}</p>
+        </div>
+      </div>
+
+      <section class="block" aria-labelledby="includes-title">
+        <h2 id="includes-title">{t(productStrings, 'includesTitle', lang)}</h2>
+        <ul class="includes">{p.includes[lang].map((i) => <li>{i}</li>)}</ul>
+      </section>
+
+      <section class="block" aria-labelledby="for-title">
+        <h2 id="for-title">{t(productStrings, 'forWhomTitle', lang)}</h2>
+        {p.forWhom[lang].map((para) => <p>{para}</p>)}
+        {p.closing[lang].map((para) => <p class="closing">{para}</p>)}
+        <p class="author">{t(productStrings, 'author', lang)}</p>
+        <p><a class="btn" href={p.gumroadUrl} rel="noopener">{t(productStrings, 'buyBtn', lang)}</a></p>
+      </section>
+
+      <section class="terms" aria-labelledby="terms-title">
+        <h2 id="terms-title">{t(productStrings, 'termsTitle', lang)}</h2>
+        <p>{t(productStrings, 'termsUse', lang)}</p>
+        <p>{t(productStrings, 'termsRefund', lang)}</p>
+        <p>{t(productStrings, 'termsSeller', lang)}</p>
+      </section>
+    </div>
+  </article>
+</Page>
+<style>
+  .product { padding: var(--am-space-8) 0 var(--am-space-8); }
+  .top { display: grid; grid-template-columns: minmax(200px, 320px) 1fr; gap: var(--am-space-7); align-items: start; margin-bottom: var(--am-space-7); }
+  .cover :global(img) { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 8px 24px rgba(14, 20, 80, .18); }
+  h1 { margin: 0 0 var(--am-space-3); font: var(--am-text-display); max-width: var(--am-measure); }
+  .tagline { margin: 0 0 var(--am-space-4); font-size: 1.2rem; font-weight: 600; max-width: var(--am-measure); }
+  .lead p, .block p { max-width: var(--am-measure); line-height: 1.75; margin: 0 0 var(--am-space-4); }
+  .format { color: var(--am-muted); }
+  .buy { margin-top: var(--am-space-5); }
+  .btn { display: inline-block; padding: 15px 22px; border-radius: var(--am-radius-pill); background: var(--am-action); color: var(--am-white); text-decoration: none; font: var(--am-text-ui); }
+  .btn:hover { background: var(--am-action-hover); }
+  .note { font: var(--am-text-small); font-size: .85rem; line-height: 1.5; color: var(--am-muted); max-width: 52ch; }
+  .block { margin-bottom: var(--am-space-7); max-width: var(--am-measure); }
+  .block h2, .terms h2 { margin: 0 0 var(--am-space-3); }
+  .includes { margin: 0 0 var(--am-space-4); padding-left: var(--am-space-5); line-height: 1.75; }
+  .closing { font-style: italic; }
+  .author { color: var(--am-muted); }
+  .terms { padding: var(--am-space-5); border-radius: var(--am-radius-card); background: var(--am-bg-alt); border: 1px solid var(--am-line); max-width: var(--am-measure); }
+  .terms h2 { font: var(--am-text-ui); font-size: 1.1rem; }
+  .terms p { margin: 0 0 var(--am-space-3); font-size: .95rem; line-height: 1.6; }
+  .terms p:last-child { margin-bottom: 0; }
+  @media (max-width: 760px) {
+    .top { grid-template-columns: 1fr; gap: var(--am-space-5); }
+    .cover { max-width: 260px; }
+  }
+</style>
