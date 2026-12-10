@@ -6,14 +6,28 @@ import { shellStrings } from '../../i18n/strings';
 import mark from '../../assets/logo/mark-midnight.svg?url';
 import LanguageSwitch from './LanguageSwitch.astro';
 import Button from '../ui/Button.astro';
+import { productStrings } from '../../i18n/products';
+import { PRODUCTS_PATHS, productPath } from '../../data/products';
+import GuideButton from '../sections/products/GuideButton.astro';
 
 interface Props { lang: Lang; translationKey: string; paths?: Partial<Paths> }
 const { lang, translationKey, paths } = Astro.props;
 const items: RouteKey[] = ['learn', 'articles', 'videos', 'analyses', 'about'];
 const here = Astro.url.pathname;
 const isCurrent = (key: RouteKey) => here.startsWith(pathFor(key, lang));
+// M15 promotion of the 2027 guide (Srđan, 2026-12-10): a gold button next to the CTA and, on phone and tablet where the
+// menu is folded, a gold strip above the bar. Neither shows on the product pages themselves.
+const guide = productPath(lang, 'u-ritmu-vremena-2027');
+const onProducts = here.startsWith(PRODUCTS_PATHS[lang]);
 ---
 <header class="site-header">
+  {!onProducts && (
+    <a class="promo-strip" href={guide}>
+      <span class="badge">{t(productStrings, 'promoBadge', lang)}</span>
+      <span class="msg">{t(productStrings, 'promoStrip', lang)}</span>
+      <span class="go">{t(productStrings, 'promoStripLink', lang)} →</span>
+    </a>
+  )}
   <div class="container bar">
     <a class="brand" href={pathFor('home', lang)}>
       <img src={mark} alt="" width="36" height="44" />
@@ -31,7 +45,10 @@ const isCurrent = (key: RouteKey) => here.startsWith(pathFor(key, lang));
         </ul>
       </nav>
       <LanguageSwitch lang={lang} translationKey={translationKey} paths={paths} />
-      <Button href={pathFor('learn', lang)}>{t(shellStrings, 'cta', lang)}</Button>
+      <div class="ctas">
+        <Button href={pathFor('learn', lang)}>{t(shellStrings, 'cta', lang)}</Button>
+        {!onProducts && <span class="guide"><GuideButton lang={lang} /></span>}
+      </div>
     </div>
   </div>
 </header>
@@ -64,13 +81,29 @@ const isCurrent = (key: RouteKey) => here.startsWith(pathFor(key, lang));
   }
   @media (max-width: 480px) { .sub { display: none; } }
 
+  /* The 2027 guide: the gold button from 1280px (it does not fit beside the menu below that), the gold strip under it */
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-space-3); }
+  .promo-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;
+    padding: 10px var(--am-space-4); background: var(--am-gold-foil); color: var(--am-midnight);
+    font: var(--am-text-small); font-weight: 600; text-align: center; text-decoration: none;
+  }
+  .promo-strip:hover { filter: brightness(1.05); color: var(--am-midnight); }
+  .promo-strip .badge { padding: 1px 8px; border-radius: var(--am-radius-pill); background: var(--am-midnight); color: var(--am-gold); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .8em; }
+  .promo-strip .go { text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+
   @media (min-width: 1024px) {
     .toggle { display: none; }
     .menu { display: flex; align-items: center; gap: var(--am-space-5); }
     .menu nav ul { flex-direction: row; gap: var(--am-space-5); }
     .menu nav a { padding: var(--am-space-2) 0; }
     .menu :global(.langs) { margin-right: var(--am-space-1); }
-    .menu :global(.btn) { margin-left: var(--am-space-1); }
+    .ctas { flex-wrap: nowrap; margin-left: var(--am-space-1); }
+    .guide { display: none; }
+  }
+  @media (min-width: 1280px) {
+    .guide { display: inline-flex; }
+    .promo-strip { display: none; }
   }
 </style>
 

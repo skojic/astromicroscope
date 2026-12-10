@@ -1,0 +1,27 @@
+---
+// M15: the gold "Guide 2027" button that sits next to "Počni da učiš" in the header and the home hero (Srđan, 2026-12-10).
+// Gold foil on Midnight text, so it stands apart from the blue CTA; a soft glow unless the visitor asked for reduced motion.
+import { t, type Lang } from '../../../i18n/core';
+import { productStrings } from '../../../i18n/products';
+import { productPath } from '../../../data/products';
+
+interface Props { lang: Lang; label?: 'promoHeaderBtn' | 'promoHeroBtn' }
+const { lang, label = 'promoHeaderBtn' } = Astro.props;
+---
+<a class="guide-btn" href={productPath(lang, 'u-ritmu-vremena-2027')}><span class="star" aria-hidden="true">✦</span>{t(productStrings, label, lang)}</a>
+<style>
+  .guide-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 15px 22px;
+    border-radius: var(--am-radius-pill); background: var(--am-gold-foil); color: var(--am-midnight);
+    font: var(--am-text-ui); font-weight: 700; text-decoration: none; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(164, 126, 51, .4);
+  }
+  .guide-btn:hover { filter: brightness(1.07); color: var(--am-midnight); }
+  .star { font-size: .9em; }
+  @media (prefers-reduced-motion: no-preference) { .guide-btn { animation: guide-glow 2.6s ease-out infinite; } }
+  @keyframes guide-glow {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 92, .7), 0 4px 14px rgba(164, 126, 51, .4); }
+    70% { box-shadow: 0 0 0 12px rgba(212, 175, 92, 0), 0 4px 14px rgba(164, 126, 51, .4); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 92, 0), 0 4px 14px rgba(164, 126, 51, .4); }
+  }
+</style>

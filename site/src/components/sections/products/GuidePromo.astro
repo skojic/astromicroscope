@@ -1,0 +1,105 @@
+---
+// M15 promotion of the 2027 guide (Srđan's request, 2026-12-10): `band` is the Midnight band under the home hero, `box` the
+// framed box on the horoscope pages. Both link to our product page and straight to Gumroad. No price (D50), no script.
+import { Image } from 'astro:assets';
+import { t, type Lang } from '../../../i18n/core';
+import { productStrings } from '../../../i18n/products';
+import { products, productPath } from '../../../data/products';
+import cover from './u-ritmu-vremena-2027-naslovna.jpg';
+
+interface Props { lang: Lang; variant?: 'band' | 'box' }
+const { lang, variant = 'band' } = Astro.props;
+const id = 'u-ritmu-vremena-2027';
+const p = products.find((x) => x.id === id)!;
+const page = productPath(lang, id);
+const headingId = `guide-promo-${variant}`;
+---
+{variant === 'band' ? (
+  <section class="band on-dark" aria-labelledby={headingId}>
+    <div class="container inner">
+      <a class="cover" href={page} tabindex="-1" aria-hidden="true">
+        <Image src={cover} alt="" width={260} loading="eager" />
+      </a>
+      <div class="copy">
+        <p class="kicker"><span class="badge">{t(productStrings, 'promoBadge', lang)}</span> {t(productStrings, 'promoKicker', lang)}</p>
+        <h2 id={headingId}>{t(productStrings, 'promoTitle', lang)}</h2>
+        <p class="text">{t(productStrings, 'promoText', lang)}</p>
+        <p class="actions">
+          <a class="gold-btn" href={p.gumroadUrl} rel="noopener">{t(productStrings, 'buyBtn', lang)}</a>
+          <a class="more" href={page}>{t(productStrings, 'seeProduct', lang)} →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+) : (
+  <aside class="box" aria-labelledby={headingId}>
+    <a class="cover" href={page} tabindex="-1" aria-hidden="true">
+      <Image src={cover} alt="" width={140} loading="lazy" />
+    </a>
+    <div class="copy">
+      <p class="kicker"><span class="badge">{t(productStrings, 'promoBadge', lang)}</span> {t(productStrings, 'promoKicker', lang)}</p>
+      <h2 id={headingId}>{t(productStrings, 'promoBoxTitle', lang)}</h2>
+      <p class="text">{t(productStrings, 'promoBoxText', lang)}</p>
+      <p class="actions">
+        <a class="gold-btn" href={p.gumroadUrl} rel="noopener">{t(productStrings, 'buyBtn', lang)}</a>
+        <a class="more" href={page}>{t(productStrings, 'seeProduct', lang)} →</a>
+      </p>
+    </div>
+  </aside>
+)}
+<style>
+  .badge {
+    display: inline-block; padding: 2px 10px; margin-right: 6px; border-radius: var(--am-radius-pill);
+    background: var(--am-gold-foil); color: var(--am-midnight); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .kicker { font: var(--am-text-label); letter-spacing: .04em; margin: 0 0 var(--am-space-3); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-space-3) var(--am-space-5); margin: var(--am-space-5) 0 0; }
+  .gold-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 15px 28px;
+    border-radius: var(--am-radius-pill); background: var(--am-gold-foil); color: var(--am-midnight);
+    font: var(--am-text-ui); font-weight: 700; text-decoration: none;
+    box-shadow: 0 0 0 0 rgba(212, 175, 92, .6), 0 6px 18px rgba(164, 126, 51, .35);
+    transition: transform var(--am-duration-fast) var(--am-ease), filter var(--am-duration-fast) var(--am-ease);
+  }
+  .gold-btn:hover { transform: translateY(-1px); filter: brightness(1.06); color: var(--am-midnight); }
+  @media (prefers-reduced-motion: no-preference) {
+    .gold-btn { animation: guide-glow 2.6s ease-out infinite; }
+  }
+  @keyframes guide-glow {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 92, .65), 0 6px 18px rgba(164, 126, 51, .35); }
+    70% { box-shadow: 0 0 0 14px rgba(212, 175, 92, 0), 0 6px 18px rgba(164, 126, 51, .35); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 92, 0), 0 6px 18px rgba(164, 126, 51, .35); }
+  }
+  .cover img { display: block; height: auto; border-radius: 4px; }
+
+  /* Home band */
+  .band { background: var(--am-midnight); color: var(--am-sky-text); border-top: var(--am-hairline-gold); border-bottom: var(--am-hairline-gold); }
+  .band .inner { display: grid; gap: var(--am-space-6); align-items: center; padding: var(--am-space-7) 0; }
+  .band .cover { justify-self: center; }
+  .band .cover img { width: 180px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(212, 175, 92, .5); transform: rotate(-3deg); }
+  .band .kicker { color: var(--am-gold); }
+  .band h2 { color: var(--am-white); margin: 0 0 var(--am-space-3); font-size: clamp(2rem, 4vw, 3rem); text-wrap: balance; }
+  .band .text { max-width: 52ch; margin: 0; color: rgba(234, 240, 248, .9); }
+  .band .more { color: var(--am-sky-text); font: var(--am-text-ui); text-underline-offset: .2em; }
+  .band .more:hover { color: var(--am-white); }
+  @media (min-width: 768px) {
+    .band .inner { grid-template-columns: auto minmax(0, 1fr); gap: var(--am-space-8); padding: var(--am-space-8) 0; }
+    .band .cover img { width: 230px; }
+  }
+
+  /* Horoscope box */
+  .box {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--am-space-5); align-items: start;
+    margin: var(--am-space-6) 0; padding: var(--am-space-5); max-width: var(--am-measure);
+    background: var(--am-midnight); color: var(--am-sky-text); border-radius: var(--am-radius-card, 12px);
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 92, .6);
+  }
+  .box .cover img { width: 96px; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+  .box .kicker { color: var(--am-gold); }
+  .box h2 { color: var(--am-white); margin: 0 0 var(--am-space-2); font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+  .box .text { margin: 0; color: rgba(234, 240, 248, .9); }
+  .box .actions { margin-top: var(--am-space-4); }
+  .box .more { color: var(--am-sky-text); font: var(--am-text-ui); text-underline-offset: .2em; }
+  .box .more:hover { color: var(--am-white); }
+  @media (min-width: 600px) { .box .cover img { width: 130px; } }
+</style>

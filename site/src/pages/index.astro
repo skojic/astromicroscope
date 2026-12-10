@@ -1,7 +1,9 @@
 ---
-// Home page (M05-04): hero, then the section modules in the order of plan/concept.md. A section that does not exist yet shows Pending.
+// Home page (M05-04): hero, the 2027 guide band (M15), then the section modules in the order of plan/concept.md. A section that does not exist yet shows Pending. The guide offer (M15) pops up once.
 import Page from '../layouts/Page.astro';
 import Hero from '../components/home/Hero.astro';
+import GuidePromo from '../components/sections/products/GuidePromo.astro';
+import GuideModal from '../components/sections/products/GuideModal.astro';
 import Sections from '../components/home/Sections.astro';
 import { t } from '../i18n/core';
 import { homeStrings } from '../i18n/strings';
@@ -9,5 +11,7 @@ const lang = 'sr';
 ---
 <Page lang={lang} title={t(homeStrings, 'title', lang)} description={t(homeStrings, 'description', lang)} translationKey="home">
   <Hero lang={lang} />
+  <GuidePromo lang={lang} variant="band" />
   <Sections lang={lang} />
+  <GuideModal lang={lang} />
 </Page>

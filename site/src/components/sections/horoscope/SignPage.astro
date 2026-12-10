@@ -6,6 +6,7 @@ import Page from '../../../layouts/Page.astro';
 import { getCollection, render } from 'astro:content';
 import TransitTimeline from '../articles/TransitTimeline.astro';
 import AuthorBox from '../about/AuthorBox.astro';
+import GuidePromo from '../products/GuidePromo.astro';
 import { article, person, profilePage, graph } from '../../seo/jsonld';
 import { t, type Lang } from '../../../i18n/core';
 import { horoscopeStrings, signName, SIGN_SLUG_SR, CURRENT_HOROSCOPE_YEAR } from '../../../i18n/horoscope';
@@ -36,6 +37,7 @@ const jsonLd = graph(lang, [
         <TransitTimeline transits={entry.data.transits} lang={lang} />
         <AuthorBox lang={lang} headingLevel="h3" />
       </header>
+      <GuidePromo lang={lang} variant="box" />
       <div class="body">
         <Content />
       </div>
