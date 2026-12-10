@@ -13,5 +13,19 @@
   "termsTitle": { "sr": "Uslovi kupovine", "en": "Terms of purchase" },
   "termsUse": { "sr": "Vodič je namenjen isključivo ličnoj upotrebi kupca. Nije dozvoljeno prosleđivanje, deljenje, umnožavanje ni preprodaja vodiča, u celini ili delovima. Sva autorska prava zadržava autorka, Gorica Vićentijević. Svaki primerak nosi podatke kupca.", "en": "The guide is for the buyer's personal use only. Forwarding, sharing, copying or reselling the guide, in whole or in part, is not allowed. The author, Gorica Vićentijević, keeps all copyright. Every copy carries the buyer's details." },
   "termsRefund": { "sr": "Povraćaj novca: zbog prirode digitalnog proizvoda povraćaj nije moguć nakon preuzimanja, osim ako fajl ne može da se preuzme ili otvori. Tada piši na astromicroscope@gmail.com.", "en": "Refunds: as this is a digital product, refunds are not possible after download, unless the file cannot be downloaded or opened. In that case write to astromicroscope@gmail.com." },
-  "termsSeller": { "sr": "Prodaju i naplatu obavlja Gumroad, koji obrađuje i podatke o plaćanju. Ovaj sajt za kupovinu ne prikuplja nikakve podatke.", "en": "Gumroad sells the guide and takes the payment, and it handles the payment details. This site collects no data for the purchase." }
+  "termsSeller": { "sr": "Prodaju i naplatu obavlja Gumroad, koji obrađuje i podatke o plaćanju. Ovaj sajt za kupovinu ne prikuplja nikakve podatke.", "en": "Gumroad sells the guide and takes the payment, and it handles the payment details. This site collects no data for the purchase." },
+  "promoBadge": { "sr": "Novo", "en": "New" },
+  "promoHeaderBtn": { "sr": "Vodič 2027", "en": "Guide 2027" },
+  "promoHeroBtn": { "sr": "Astrološki vodič 2027", "en": "Astrological guide 2027" },
+  "promoStrip": { "sr": "Izašao je Goričin astrološki vodič za 2027. „U ritmu vremena“", "en": "Gorica's astrological guide to 2027 is out (in Serbian)" },
+  "promoStripLink": { "sr": "Pogledaj vodič", "en": "See the guide" },
+  "promoKicker": { "sr": "PDF za preuzimanje · 150 strana", "en": "PDF download · 150 pages" },
+  "promoTitle": { "sr": "Astrološki vodič za 2027. godinu", "en": "The astrological guide to 2027" },
+  "promoText": { "sr": "„U ritmu vremena“ na 150 strana: najvažniji događaji godine, retrogradni ciklusi, eklipse i mesečne smernice, iz pera Gorice Vićentijević.", "en": "“U ritmu vremena” (In the rhythm of time), 150 pages in Serbian: the key events of the year, retrograde cycles, eclipses and monthly guidance, by Gorica Vićentijević." },
+  "promoBoxTitle": { "sr": "Cela 2027. na jednom mestu", "en": "All of 2027 in one place" },
+  "promoBoxText": { "sr": "Goričin vodič „U ritmu vremena“ prati godinu mesec po mesec, sa eklipsama, retrogradnim ciklusima i praktičnim savetima. PDF od 150 strana stiže ti mejlom odmah posle kupovine.", "en": "Gorica's guide follows the year month by month, with eclipses, retrograde cycles and practical advice. A 150-page PDF in Serbian, emailed to you right after purchase." },
+  "modalTitle": { "sr": "Tvoja 2027, mesec po mesec", "en": "Your 2027, month by month" },
+  "modalText": { "sr": "Izašao je Goričin astrološki vodič „U ritmu vremena“: najvažniji događaji godine, retrogradni ciklusi, eklipse i mesečne smernice, na 150 strana. PDF ti stiže mejlom odmah posle kupovine.", "en": "Gorica's astrological guide “U ritmu vremena” is out: the key events of the year, retrograde cycles, eclipses and monthly guidance, in 150 pages. The PDF is in Serbian and is emailed to you right after purchase." },
+  "modalLater": { "sr": "Ne sada", "en": "Not now" },
+  "modalClose": { "sr": "Zatvori", "en": "Close" }
 }

@@ -43,7 +43,7 @@ Details, next step and evidence: `plan/modules/MNN-*/REPORT.md`. Plan overview: 
 | M12 Forms | Srdjan | building | double opt-in proven live (D58, issue #59 closed; the confirmation email is in English, Serbian needs a paid plan) | [REPORT](../plan/modules/M12-forms/REPORT.md) |
 | M13 QA and launch | both | building | live and Search Console done (issue #65); **only the registrar transfer 2026-11-29 (M13-08) left**; M13-05/07 dropped | [REPORT](../plan/modules/M13-launch/REPORT.md) |
 | M14 English translation | Filip | done | — (G1 2026-11-07: 22 sr/en pairs live, `/en/` routes PR #44; 2026-11-16 horoscope 2027 in English, same PR as M07) | [REPORT](../plan/modules/M14-translation/REPORT.md) |
-| M15 Digital products | Filip | building | product pages in review (`feature/m15-digital-products`); Gorica: final price and refund policy on Gumroad (D64) | [REPORT](../plan/modules/M15-digital-products/REPORT.md) |
+| M15 Digital products | Filip | building | product pages live (PR #84); promotion of the 2027 guide in review with Srdjan (`feature/m15-promo`: header, hero, home band and offer pop-up, horoscope box, footer); Gorica: refund policy and profile picture on Gumroad | [REPORT](../plan/modules/M15-digital-products/REPORT.md) |
 
 ## Brand
 | Item | Stage | Notes |

@@ -5,6 +5,8 @@ import { pathFor, type Paths, type RouteKey } from '../../i18n/routes';
 import { shellStrings } from '../../i18n/strings';
 import mark from '../../assets/logo/mark-white.svg?url';
 import LanguageSwitch from './LanguageSwitch.astro';
+import { productStrings } from '../../i18n/products';
+import { PRODUCTS_PATHS } from '../../data/products';
 
 interface Props { lang: Lang; translationKey: string; paths?: Partial<Paths> }
 const { lang, translationKey, paths } = Astro.props;
@@ -23,7 +25,10 @@ const year = new Date().getFullYear();
     </div>
     <nav aria-labelledby="f-explore">
       <h2 id="f-explore">{t(shellStrings, 'footerExplore', lang)}</h2>
-      <ul>{explore.map((key) => <li><a href={pathFor(key, lang)}>{t(shellStrings, key, lang)}</a></li>)}</ul>
+      <ul>
+        {explore.map((key) => <li><a href={pathFor(key, lang)}>{t(shellStrings, key, lang)}</a></li>)}
+        <li><a class="products" href={PRODUCTS_PATHS[lang]}>{t(productStrings, 'hubTitle', lang)}</a></li>
+      </ul>
     </nav>
     <nav aria-labelledby="f-info">
       <h2 id="f-info">{t(shellStrings, 'footerInfo', lang)}</h2>
@@ -54,6 +59,7 @@ const year = new Date().getFullYear();
   ul li:last-child a { padding-bottom: 0; }
   a { color: var(--am-sky-text); display: inline-block; padding: var(--am-space-1) 0; line-height: 1.6; text-underline-offset: .18em; }
   a:hover { color: var(--am-white); }
+  a.products { color: var(--am-gold); font-weight: 600; }
   .who :global(.langs) { margin-top: var(--am-space-3); }
   .rights { margin: var(--am-space-7) auto 0; padding-top: var(--am-space-5); border-top: var(--am-hairline-gold); color: var(--am-sky-text); max-width: none; }
   /* language switch on dark */
