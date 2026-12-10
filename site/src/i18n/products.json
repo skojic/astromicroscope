@@ -1,0 +1,17 @@
+{
+  "hubTitle": { "sr": "Digitalni proizvodi", "en": "Digital products" },
+  "hubMeta": { "sr": "Goričini vodiči i priručnici za preuzimanje u PDF formatu, za ekran ili štampu. Prvi je astrološki vodič za 2027. godinu.", "en": "Gorica's guides and handbooks to download as PDF, for screen or print. The first is her astrological guide to 2027." },
+  "hubIntro": { "sr": "Vodiči i priručnici za preuzimanje, za ekran ili štampu.", "en": "Guides and handbooks to download, for screen or print." },
+  "seeProduct": { "sr": "Pogledaj vodič", "en": "See the guide" },
+  "coverAlt": { "sr": "Naslovna strana vodiča „U ritmu vremena“ za 2027. godinu", "en": "Cover of the guide In the rhythm of time for 2027" },
+  "includesTitle": { "sr": "Šta te očekuje u vodiču?", "en": "What's in the guide?" },
+  "forWhomTitle": { "sr": "Kome je namenjen?", "en": "Who is it for?" },
+  "formatLabel": { "sr": "Format", "en": "Format" },
+  "author": { "sr": "Gorica Vićentijević · Diplomirani astrolog · Astromicroscope", "en": "Gorica Vićentijević · Professional astrologer · Astromicroscope" },
+  "buyBtn": { "sr": "Kupi vodič", "en": "Buy the guide" },
+  "buyNote": { "sr": "Kupovina i plaćanje karticom obavljaju se na Gumroad-u, gde vidiš i cenu. Posle uplate stiže ti mejl sa linkom za preuzimanje.", "en": "Purchase and card payment happen on Gumroad, where you also see the price. After payment you get an email with the download link." },
+  "termsTitle": { "sr": "Uslovi kupovine", "en": "Terms of purchase" },
+  "termsUse": { "sr": "Vodič je namenjen isključivo ličnoj upotrebi kupca. Nije dozvoljeno prosleđivanje, deljenje, umnožavanje ni preprodaja vodiča, u celini ili delovima. Sva autorska prava zadržava autorka, Gorica Vićentijević. Svaki primerak nosi podatke kupca.", "en": "The guide is for the buyer's personal use only. Forwarding, sharing, copying or reselling the guide, in whole or in part, is not allowed. The author, Gorica Vićentijević, keeps all copyright. Every copy carries the buyer's details." },
+  "termsRefund": { "sr": "Povraćaj novca: zbog prirode digitalnog proizvoda povraćaj nije moguć nakon preuzimanja, osim ako fajl ne može da se preuzme ili otvori. Tada piši na astromicroscope@gmail.com.", "en": "Refunds: as this is a digital product, refunds are not possible after download, unless the file cannot be downloaded or opened. In that case write to astromicroscope@gmail.com." },
+  "termsSeller": { "sr": "Prodaju i naplatu obavlja Gumroad, koji obrađuje i podatke o plaćanju. Ovaj sajt za kupovinu ne prikuplja nikakve podatke.", "en": "Gumroad sells the guide and takes the payment, and it handles the payment details. This site collects no data for the purchase." }
+}

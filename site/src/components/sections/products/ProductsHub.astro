@@ -1,0 +1,50 @@
+---
+// M15-05: the digital products hub (`/proizvodi/`, `/en/products/`), one body for both languages: a card per product
+// with its cover. No prices (D50); the product page links to Gumroad.
+import { Image } from 'astro:assets';
+import Page from '../../../layouts/Page.astro';
+import { t, type Lang } from '../../../i18n/core';
+import { productStrings } from '../../../i18n/products';
+import { products, PRODUCTS_PATHS, productPath } from '../../../data/products';
+import cover from './u-ritmu-vremena-2027-naslovna.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const title = t(productStrings, 'hubTitle', lang);
+const covers: Record<string, ImageMetadata> = { 'u-ritmu-vremena-2027': cover };
+---
+<Page lang={lang} title={title} description={t(productStrings, 'hubMeta', lang)} translationKey="products" breadcrumbs={[{ name: title, url: PRODUCTS_PATHS[lang] }]} paths={{ sr: PRODUCTS_PATHS.sr, en: PRODUCTS_PATHS.en }}>
+  <div class="products">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="intro">{t(productStrings, 'hubIntro', lang)}</p>
+      <ul class="list">
+        {products.map((p) => (
+          <li>
+            <a class="card" href={productPath(lang, p.id)}>
+              {covers[p.id] && <Image src={covers[p.id]} alt="" width={240} class="thumb" />}
+              <div class="text">
+                <h2>{p.name[lang]}</h2>
+                <p>{p.tagline[lang]}</p>
+                <span class="more">{t(productStrings, 'seeProduct', lang)} <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Page>
+<style>
+  .products { padding: var(--am-space-8) 0 var(--am-space-8); }
+  h1 { margin: 0 0 var(--am-space-3); font: var(--am-text-display); max-width: var(--am-measure); }
+  .intro { margin: 0 0 var(--am-space-6); max-width: var(--am-measure); line-height: 1.7; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--am-space-4); }
+  .card { display: grid; grid-template-columns: 120px 1fr; gap: var(--am-space-5); align-items: center; padding: var(--am-space-5); border-radius: var(--am-radius-card); border: 1px solid var(--am-line); text-decoration: none; color: var(--am-ink); max-width: 720px; transition: border-color var(--am-duration-fast) var(--am-ease), box-shadow var(--am-duration-fast) var(--am-ease); }
+  .card:hover { border-color: var(--am-action); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .thumb { width: 100%; height: auto; border-radius: 4px; display: block; }
+  .card h2 { margin: 0 0 var(--am-space-2); font: var(--am-text-ui); font-size: 1.15rem; }
+  .card p { margin: 0 0 var(--am-space-3); line-height: 1.6; }
+  .more { color: var(--am-action); font: var(--am-text-ui); }
+  @media (max-width: 520px) { .card { grid-template-columns: 88px 1fr; gap: var(--am-space-4); } }
+</style>
