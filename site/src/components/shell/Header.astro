@@ -7,7 +7,7 @@ import mark from '../../assets/logo/mark-midnight.svg?url';
 import LanguageSwitch from './LanguageSwitch.astro';
 import Button from '../ui/Button.astro';
 import { productStrings } from '../../i18n/products';
-import { PRODUCTS_PATHS, productPath } from '../../data/products';
+import { PRODUCTS_PATHS } from '../../data/products';
 import GuideButton from '../sections/products/GuideButton.astro';
 
 interface Props { lang: Lang; translationKey: string; paths?: Partial<Paths> }
@@ -15,17 +15,18 @@ const { lang, translationKey, paths } = Astro.props;
 const items: RouteKey[] = ['learn', 'articles', 'videos', 'analyses', 'about'];
 const here = Astro.url.pathname;
 const isCurrent = (key: RouteKey) => here.startsWith(pathFor(key, lang));
-// M15 promotion of the 2027 guide (Srđan, 2026-12-10): a gold button next to the CTA and, on phone and tablet where the
-// menu is folded, a gold strip above the bar. Neither shows on the product pages themselves.
-const guide = productPath(lang, 'u-ritmu-vremena-2027');
+// M15 promotion (Srđan, 2026-12-10; since 2026-12-27 for the twelve handbooks): a gold button next to the CTA and, on
+// phone and tablet where the menu is folded, a gold strip above the bar, both to the products hub. Neither shows on the
+// product pages themselves.
+const guide = PRODUCTS_PATHS[lang];
 const onProducts = here.startsWith(PRODUCTS_PATHS[lang]);
 ---
 <header class="site-header">
   {!onProducts && (
     <a class="promo-strip" href={guide}>
       <span class="badge">{t(productStrings, 'promoBadge', lang)}</span>
-      <span class="msg">{t(productStrings, 'promoStrip', lang)}</span>
-      <span class="go">{t(productStrings, 'promoStripLink', lang)} →</span>
+      <span class="msg">{t(productStrings, 'hbStrip', lang)}</span>
+      <span class="go">{t(productStrings, 'hbStripLink', lang)} →</span>
     </a>
   )}
   <div class="container bar">
@@ -47,7 +48,7 @@ const onProducts = here.startsWith(PRODUCTS_PATHS[lang]);
       <LanguageSwitch lang={lang} translationKey={translationKey} paths={paths} />
       <div class="ctas">
         <Button href={pathFor('learn', lang)}>{t(shellStrings, 'cta', lang)}</Button>
-        {!onProducts && <span class="guide"><GuideButton lang={lang} /></span>}
+        {!onProducts && <span class="guide"><GuideButton lang={lang} label="hbHeaderBtn" to="hub" /></span>}
       </div>
     </div>
   </div>

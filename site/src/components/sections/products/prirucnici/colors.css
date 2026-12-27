@@ -1,0 +1,14 @@
+/* M15: the colours of the twelve sign handbooks, the same values as bg/accent in data/products.handbooks.ts (the CSP allows no
+   inline style attributes, so each element carries data-hb="<slug>" instead). Keep both in step. */
+[data-hb="ovan"] { --hb-bg: #D7201A; --hb-accent: #C01C14; }
+[data-hb="bik"] { --hb-bg: #27843D; --hb-accent: #1F7034; }
+[data-hb="blizanci"] { --hb-bg: #F8CD1E; --hb-accent: #7A5C00; }
+[data-hb="rak"] { --hb-bg: #F4FBF8; --hb-accent: #0F6B55; }
+[data-hb="lav"] { --hb-bg: #FB7400; --hb-accent: #A84B00; }
+[data-hb="devica"] { --hb-bg: #8F5D36; --hb-accent: #7E5230; }
+[data-hb="vaga"] { --hb-bg: #E1D2FB; --hb-accent: #5E43A6; }
+[data-hb="skorpija"] { --hb-bg: #5C0D22; --hb-accent: #6B0F28; }
+[data-hb="strelac"] { --hb-bg: #0A6591; --hb-accent: #0A6591; }
+[data-hb="jarac"] { --hb-bg: #432719; --hb-accent: #4C3120; }
+[data-hb="vodolija"] { --hb-bg: #8CCEF1; --hb-accent: #1A6795; }
+[data-hb="ribe"] { --hb-bg: #AE6CD0; --hb-accent: #7E3FA3; }

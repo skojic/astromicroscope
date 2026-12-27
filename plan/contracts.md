@@ -33,7 +33,7 @@ The website lives in `site/` (an Astro project). A module changes only the paths
 | `site/src/content/articles/`, `horoscope/`, `pages/` | M02 (import), then M06 / M07 / M10 | |
 | `site/src/content/**/en/` | M14 | English files mirror the Serbian ones |
 | `site/src/data/courses.*` | M08 | |
-| `site/src/data/products.*`, `site/src/components/sections/products/` | M15 | guides and e-books sold through Gumroad (D64) |
+| `site/src/data/products.*` (incl. `products.handbooks.ts`), `site/src/components/sections/products/` | M15 | guides, sign handbooks and e-books sold through Gumroad (D64) |
 | `site/src/data/analyses.*` | M09 | |
 | `site/src/data/videos.*` | M11 | generated at build time |
 | `site/src/pages/` | per route, see section 4 | one file per route group, owned by its module |

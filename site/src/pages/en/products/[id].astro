@@ -1,8 +1,12 @@
 ---
+// M15: the product pages: the big guide (ProductPage) and the twelve sign handbooks (HandbookPage).
 import ProductPage from '../../../components/sections/products/ProductPage.astro';
+import HandbookPage from '../../../components/sections/products/HandbookPage.astro';
 import { products } from '../../../data/products';
+import { handbooks, isHandbook } from '../../../data/products.handbooks';
 export function getStaticPaths() {
-  return products.map((p) => ({ params: { id: p.id }, props: { id: p.id } }));
+  return [...products, ...handbooks].map((p) => ({ params: { id: p.id }, props: { id: p.id } }));
 }
+const { id } = Astro.props;
 ---
-<ProductPage lang="en" id={Astro.props.id} />
+{isHandbook(id) ? <HandbookPage lang="en" id={id} /> : <ProductPage lang="en" id={id} />}

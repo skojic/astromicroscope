@@ -3,6 +3,7 @@
 import Page from '../../layouts/Page.astro';
 import Hero from '../../components/home/Hero.astro';
 import GuidePromo from '../../components/sections/products/GuidePromo.astro';
+import HandbookBand from '../../components/sections/products/HandbookBand.astro';
 import GuideModal from '../../components/sections/products/GuideModal.astro';
 import Sections from '../../components/home/Sections.astro';
 import { t } from '../../i18n/core';
@@ -12,6 +13,7 @@ const lang = 'en';
 <Page lang={lang} title={t(homeStrings, 'title', lang)} description={t(homeStrings, 'description', lang)} translationKey="home">
   <Hero lang={lang} />
   <GuidePromo lang={lang} variant="band" />
+  <HandbookBand lang={lang} />
   <Sections lang={lang} />
   <GuideModal lang={lang} />
 </Page>

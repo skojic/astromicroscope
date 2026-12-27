@@ -1,14 +1,15 @@
 ---
-// M15: the gold "Guide 2027" button that sits next to "Počni da učiš" in the header and the home hero (Srđan, 2026-12-10).
+// M15: the gold button (the guide, or since 2026-12-27 in the header the products hub with the handbooks) that sits next to "Počni da učiš" in the header and the home hero (Srđan, 2026-12-10).
 // Gold foil on Midnight text, so it stands apart from the blue CTA; a soft glow unless the visitor asked for reduced motion.
 import { t, type Lang } from '../../../i18n/core';
 import { productStrings } from '../../../i18n/products';
-import { productPath } from '../../../data/products';
+import { PRODUCTS_PATHS, productPath } from '../../../data/products';
 
-interface Props { lang: Lang; label?: 'promoHeaderBtn' | 'promoHeroBtn' }
-const { lang, label = 'promoHeaderBtn' } = Astro.props;
+interface Props { lang: Lang; label?: 'promoHeaderBtn' | 'promoHeroBtn' | 'hbHeaderBtn'; to?: 'guide' | 'hub' }
+const { lang, label = 'promoHeaderBtn', to = 'guide' } = Astro.props;
+const href = to === 'hub' ? PRODUCTS_PATHS[lang] : productPath(lang, 'u-ritmu-vremena-2027');
 ---
-<a class="guide-btn" href={productPath(lang, 'u-ritmu-vremena-2027')}><span class="star" aria-hidden="true">✦</span>{t(productStrings, label, lang)}</a>
+<a class="guide-btn" href={href}><span class="star" aria-hidden="true">✦</span>{t(productStrings, label, lang)}</a>
 <style>
   .guide-btn {
     display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 15px 22px;

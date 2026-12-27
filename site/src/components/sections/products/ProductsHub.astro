@@ -1,50 +1,105 @@
 ---
-// M15-05: the digital products hub (`/proizvodi/`, `/en/products/`), one body for both languages: a card per product
-// with its cover. No prices (D50); the product page links to Gumroad.
+// M15: the digital products hub (`/proizvodi/`, `/en/products/`), one body for both languages: the twelve sign
+// handbooks for 2027 as a shelf of covers ("Koji si znak?"), then the big guide in a Midnight band. No prices (D50);
+// the product pages link to Gumroad.
 import { Image } from 'astro:assets';
 import Page from '../../../layouts/Page.astro';
 import { t, type Lang } from '../../../i18n/core';
 import { productStrings } from '../../../i18n/products';
 import { products, PRODUCTS_PATHS, productPath } from '../../../data/products';
+import { handbooks } from '../../../data/products.handbooks';
+import { handbookCover } from './handbookImages';
 import cover from './u-ritmu-vremena-2027-naslovna.jpg';
+import './prirucnici/colors.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const title = t(productStrings, 'hubTitle', lang);
-const covers: Record<string, ImageMetadata> = { 'u-ritmu-vremena-2027': cover };
+const s = (key: Parameters<typeof t<typeof productStrings>>[1]) => t(productStrings, key, lang);
+const title = s('hubTitle');
+const guide = products.find((p) => p.id === 'u-ritmu-vremena-2027')!;
 ---
-<Page lang={lang} title={title} description={t(productStrings, 'hubMeta', lang)} translationKey="products" breadcrumbs={[{ name: title, url: PRODUCTS_PATHS[lang] }]} paths={{ sr: PRODUCTS_PATHS.sr, en: PRODUCTS_PATHS.en }}>
+<Page lang={lang} title={title} description={s('hubMeta')} translationKey="products" breadcrumbs={[{ name: title, url: PRODUCTS_PATHS[lang] }]} paths={{ sr: PRODUCTS_PATHS.sr, en: PRODUCTS_PATHS.en }}>
   <div class="products">
-    <div class="container">
+    <header class="container head">
       <h1>{title}</h1>
-      <p class="intro">{t(productStrings, 'hubIntro', lang)}</p>
-      <ul class="list">
-        {products.map((p) => (
-          <li>
-            <a class="card" href={productPath(lang, p.id)}>
-              {covers[p.id] && <Image src={covers[p.id]} alt="" width={240} class="thumb" />}
-              <div class="text">
-                <h2>{p.name[lang]}</h2>
-                <p>{p.tagline[lang]}</p>
-                <span class="more">{t(productStrings, 'seeProduct', lang)} <span aria-hidden="true">→</span></span>
-              </div>
+      <p class="intro">{s('hubIntro')}</p>
+    </header>
+
+    <section class="container series" aria-labelledby="series-title">
+      <p class="kicker"><span class="badge">{s('promoBadge')}</span> {s('hbPick')}</p>
+      <h2 id="series-title">{s('hbSeries')}</h2>
+      <p class="series-intro">{s('hbSeriesIntro')}</p>
+      <ul class="grid">
+        {handbooks.map((h, i) => (
+          <li data-hb={h.slug}>
+            <a class="card" href={productPath(lang, h.id)}>
+              <span class="frame">
+                <Image src={handbookCover(h.slug)} alt="" width={300} loading={i < 4 ? 'eager' : 'lazy'} />
+              </span>
+              <span class="name">{h.name[lang]} 2027</span>
+              <span class="title">{h.title[lang]}</span>
             </a>
           </li>
         ))}
       </ul>
-    </div>
+      <p class="pair">✦ {s('hbPair')}</p>
+    </section>
+
+    <section class="guide on-dark" aria-labelledby="guide-title">
+      <div class="container guide-in">
+        <a class="g-cover" href={productPath(lang, guide.id)} tabindex="-1" aria-hidden="true">
+          <Image src={cover} alt="" width={260} loading="lazy" />
+        </a>
+        <div>
+          <p class="g-kicker">{s('hbGuideCard')} · {s('promoKicker')}</p>
+          <h2 id="guide-title">{guide.name[lang]}</h2>
+          <p class="g-text">{s('promoText')}</p>
+          <p class="g-actions">
+            <a class="g-buy" href={guide.gumroadUrl} rel="noopener">{s('buyBtn')}</a>
+            <a class="g-more" href={productPath(lang, guide.id)}>{s('seeProduct')} →</a>
+          </p>
+        </div>
+      </div>
+    </section>
   </div>
 </Page>
 <style>
-  .products { padding: var(--am-space-8) 0 var(--am-space-8); }
+  .products { padding: var(--am-space-8) 0 0; }
   h1 { margin: 0 0 var(--am-space-3); font: var(--am-text-display); max-width: var(--am-measure); }
-  .intro { margin: 0 0 var(--am-space-6); max-width: var(--am-measure); line-height: 1.7; }
-  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--am-space-4); }
-  .card { display: grid; grid-template-columns: 120px 1fr; gap: var(--am-space-5); align-items: center; padding: var(--am-space-5); border-radius: var(--am-radius-card); border: 1px solid var(--am-line); text-decoration: none; color: var(--am-ink); max-width: 720px; transition: border-color var(--am-duration-fast) var(--am-ease), box-shadow var(--am-duration-fast) var(--am-ease); }
-  .card:hover { border-color: var(--am-action); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-  .thumb { width: 100%; height: auto; border-radius: 4px; display: block; }
-  .card h2 { margin: 0 0 var(--am-space-2); font: var(--am-text-ui); font-size: 1.15rem; }
-  .card p { margin: 0 0 var(--am-space-3); line-height: 1.6; }
-  .more { color: var(--am-action); font: var(--am-text-ui); }
-  @media (max-width: 520px) { .card { grid-template-columns: 88px 1fr; gap: var(--am-space-4); } }
+  .intro { margin: 0 0 var(--am-space-7); max-width: var(--am-measure); line-height: 1.7; }
+  .kicker { margin: 0 0 var(--am-space-2); font: var(--am-text-label); letter-spacing: .04em; }
+  .badge { display: inline-block; padding: 2px 10px; margin-right: 6px; border-radius: var(--am-radius-pill); background: var(--am-gold-foil); color: var(--am-midnight); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .series h2 { margin: 0 0 var(--am-space-3); font-size: clamp(2rem, 4vw, 2.8rem); }
+  .series-intro { max-width: var(--am-measure); line-height: 1.7; margin: 0 0 var(--am-space-6); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--am-space-6) var(--am-space-5); }
+  .card { display: block; text-decoration: none; color: var(--am-ink); }
+  .frame { display: block; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--hb-bg) 22%, white); transition: background var(--am-duration-fast) var(--am-ease); }
+  .frame :global(img) {
+    display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 10px 24px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05);
+    transition: transform .25s var(--am-ease), box-shadow .25s var(--am-ease);
+  }
+  .card:hover .frame, .card:focus-visible .frame { background: color-mix(in srgb, var(--hb-bg) 40%, white); }
+  .card:hover .frame :global(img), .card:focus-visible .frame :global(img) { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 18px 34px rgba(0, 0, 0, .25); }
+  .name { display: block; margin-top: var(--am-space-3); font: var(--am-text-ui); font-weight: 700; font-size: 1.1rem; }
+  .title { display: block; font-family: var(--am-font-serif, serif); font-style: italic; color: var(--hb-accent); }
+  .pair { margin: var(--am-space-6) 0 var(--am-space-8); padding: var(--am-space-4) var(--am-space-5); border-radius: 12px; background: var(--am-bg-alt); border: 1px solid var(--am-line); max-width: var(--am-measure); line-height: 1.6; }
+
+  .guide { background: var(--am-midnight); color: var(--am-sky-text); border-top: var(--am-hairline-gold); }
+  .guide-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--am-space-8); align-items: center; padding: var(--am-space-8) 0; }
+  .g-cover :global(img) { display: block; width: 220px; height: auto; border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(212, 175, 92, .5); }
+  .g-kicker { margin: 0 0 var(--am-space-2); font: var(--am-text-label); color: var(--am-gold); }
+  .guide h2 { color: #fff; margin: 0 0 var(--am-space-3); font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+  .g-text { max-width: 56ch; line-height: 1.7; margin: 0; }
+  .g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-space-3) var(--am-space-5); margin: var(--am-space-5) 0 0; }
+  .g-buy { display: inline-flex; align-items: center; min-height: 52px; padding: 15px 28px; border-radius: var(--am-radius-pill); background: var(--am-gold-foil); color: var(--am-midnight); font: var(--am-text-ui); font-weight: 700; text-decoration: none; }
+  .g-buy:hover { filter: brightness(1.06); color: var(--am-midnight); }
+  .g-more { color: var(--am-sky-text); font: var(--am-text-ui); text-underline-offset: .2em; }
+  .g-more:hover { color: #fff; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--am-space-5) var(--am-space-4); }
+    .frame { padding: 10px; }
+    .guide-in { grid-template-columns: 1fr; gap: var(--am-space-5); }
+    .g-cover { justify-self: center; }
+    .g-cover :global(img) { width: 170px; }
+  }
 </style>
