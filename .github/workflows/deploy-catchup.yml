@@ -4,7 +4,7 @@ name: deploy-catchup
 # workflows for it: no `site-ci` on main, so no `site-deploy`, and the change stays unreleased (PRs #86-#88). A
 # workflow_dispatch is the exception GitHub allows with that token, so this job does it by hand. Every hour: when the
 # newest commit of main has no `site-ci` run of its own, run `site-ci` on it and, when that is green, `site-deploy`.
-# A commit that already had its run is left alone: a red one has emailed the owner and is not retried here.
+# An interrupted attempt is picked up by the next run; a red site-ci or site-deploy fails this job and is not retried.
 on:
   schedule:
     - cron: '37 * * * *'
@@ -21,7 +21,7 @@ jobs:
   catchup:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -30,50 +30,71 @@ jobs:
         run: |
           set -euo pipefail
           head_of_main() { gh api "repos/$GH_REPO/commits/main" --jq .sha; }
-          # The newest run of site-ci on main for commit $1 (a cancelled run checked nothing, so it does not count).
-          ci_run() {
-            gh api "repos/$GH_REPO/actions/workflows/site-ci.yml/runs?branch=main&head_sha=$1" \
-              --jq '[.workflow_runs[] | select((.event == "push" or .event == "workflow_dispatch") and .conclusion != "cancelled")][0].id // empty'
+          # The newest run of workflow $1 on main for commit $sha, started by one of the events $2 (a JSON list). A
+          # cancelled run did nothing, so it does not count.
+          find_run() {
+            gh api "repos/$GH_REPO/actions/workflows/$1/runs?branch=main&head_sha=$sha" \
+              --jq "[.workflow_runs[] | select(.event as \$e | $2 | index(\$e)) | select(.conclusion != \"cancelled\")][0].id // empty"
+          }
+          # Start workflow $1 on main and set $run to its run for $sha (empty when main moved in between).
+          start() {
+            gh workflow run "$1" --ref main
+            for _ in $(seq 1 12); do
+              sleep 5
+              run="$(find_run "$1" '["workflow_dispatch"]')"
+              if [ -n "$run" ]; then return 0; fi
+            done
+            if [ "$(head_of_main)" = "$sha" ]; then
+              echo "::error::$1 did not start for $sha."
+              exit 1
+            fi
+          }
+          # Wait up to 20 minutes for run $1 and set $result to its conclusion.
+          wait_for() {
+            result=""
+            for _ in $(seq 1 80); do
+              result="$(gh api "repos/$GH_REPO/actions/runs/$1" --jq '.conclusion // empty')"
+              if [ -n "$result" ]; then return 0; fi
+              sleep 15
+            done
+            result="still running"
+          }
+          moved_on() {
+            echo "::notice::main moved on: the next run of this job looks at the new commit."
+            exit 0
           }
 
           sha="$(head_of_main)"
-          run="$(ci_run "$sha")"
-          if [ -n "$run" ]; then
-            echo "$sha has its own site-ci run ($run): nothing to do."
+          # A push run hands over to site-deploy by itself; a dispatched site-deploy has already released this commit or
+          # failed loudly. A dispatched site-ci run is not the end: site-deploy still has to follow it.
+          if [ -n "$(find_run site-ci.yml '["push"]')" ] || [ -n "$(find_run site-deploy.yml '["workflow_dispatch"]')" ]; then
+            echo "$sha was already handled: nothing to do."
             exit 0
           fi
 
-          echo "::notice::$sha has no site-ci run on main: checking and deploying it now."
-          gh workflow run site-ci.yml --ref main
-          for _ in $(seq 1 12); do
-            sleep 5
-            run="$(ci_run "$sha")"
-            [ -n "$run" ] && break
-          done
+          run="$(find_run site-ci.yml '["workflow_dispatch"]')"
+          resumed="$run"
           if [ -z "$run" ]; then
-            # main moved between the lookup and the dispatch: the run belongs to the newer commit.
-            if [ "$(head_of_main)" != "$sha" ]; then
-              echo "::notice::main moved on: the next run of this job looks at the new commit."
-              exit 0
-            fi
-            echo "::error::site-ci did not start for $sha."
-            exit 1
+            echo "::notice::$sha has no site-ci run on main: checking and deploying it now."
+            start site-ci.yml
+            if [ -z "$run" ]; then moved_on; fi
           fi
-          result=""
-          for _ in $(seq 1 80); do
-            result="$(gh api "repos/$GH_REPO/actions/runs/$run" --jq '.conclusion // empty')"
-            [ -n "$result" ] && break
-            sleep 15
-          done
+          wait_for "$run"
           if [ "$result" != "success" ]; then
-            echo "::error::site-ci run $run for $sha ended as '${result:-still running}': not deployed."
+            echo "::error::site-ci run $run for $sha: $result. Not deployed."
+            # Reported once, by the job that started the run, not again every hour.
+            if [ -n "$resumed" ] && [ "$result" != "still running" ]; then exit 0; fi
             exit 1
           fi
 
           # site-deploy releases the newest commit of main, so it must still be the one that was checked.
-          if [ "$(head_of_main)" != "$sha" ]; then
-            echo "::notice::main moved on: the newer commit is deployed by its own site-ci run or by the next run of this job."
-            exit 0
+          if [ "$(head_of_main)" != "$sha" ]; then moved_on; fi
+          start site-deploy.yml
+          if [ -z "$run" ]; then moved_on; fi
+          # Its result is this job's result: a run started with GITHUB_TOKEN belongs to the bot, not to the owner.
+          wait_for "$run"
+          if [ "$result" != "success" ]; then
+            echo "::error::site-deploy run $run for $sha: $result."
+            exit 1
           fi
-          gh workflow run site-deploy.yml --ref main
-          echo "::notice::site-ci is green for $sha (run $run): site-deploy started."
+          echo "::notice::$sha is checked and deployed (site-deploy run $run)."
