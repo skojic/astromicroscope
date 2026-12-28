@@ -7,7 +7,7 @@
 | Owner | Srdjan + Filip |
 | Branch | `feature/m13-launch` (not created yet) |
 | Last commit | — |
-| Last updated | 2026-11-07, Search Console done (issue #65); only the registrar transfer (M13-08) left |
+| Last updated | 2026-12-28, deploy catch-up (D65); 2026-11-07, Search Console done (issue #65); only the registrar transfer (M13-08) left |
 
 ## Next step
 **Nothing except the registrar transfer (M13-08, 2026-11-29).** Everything else is done or dropped (Srdjan, 2026-11-07: "delete everything else left as not important except registrar transfer"). The production address serves the production build, every merge deploys itself (D60) and the deploy's smoke test is green; the strict crawl is clean; redirects and the 410 are verified; Search Console and Bing are verified with the sitemap submitted and no security issues (issue #65, Filip).
@@ -15,6 +15,7 @@
 
 ## Done
 - Item, with evidence: the command run and the result line, or a PR link.
+- **Deploy catch-up (2026-12-28, D65):** `deploy-catchup.yml` checks and deploys a merge made by a workflow, which starts no push workflows by itself (PRs #86-#88 were left undeployed). To confirm on the next real bot merge.
 - **M13-03 nameservers (Filip, 2026-11-07, issue #48 task 1):** hPanel → Domains → astromicroscope.com → DNS / Nameservers → Change nameservers: `ns1/ns2.dns-parking.com` → `bradley.ns.cloudflare.com`, `demi.ns.cloudflare.com` (01:07). Cloudflare mail 01:10: zone active. Checked before the change: no mailbox on the domain (the business email was never claimed, hPanel shows “Claim now”), DNSSEC at Hostinger empty (no DS record), the only Hostinger DNS record was `CNAME www → astromicroscope.com` (covered by the `www` custom domain on the Worker). DS record not yet added at Hostinger.
 - **Production live (2026-11-07):** `site-deploy.yml` accepts a manual dispatch `production: true` that builds with `SITE_ENV=production` and deploys to `astromicroscope.com`; run 42353260675 succeeded → `smoke: https://astromicroscope.com (production) 28/28 checks passed`. Live checks: no `x-robots-tag: noindex`, `robots.txt` allows all + sitemap. **M13-07** was set as `PRODUCTION_AUDIT=true` and `FULL_BROWSER_CHECK=true` repository variables; since D56 those variables do nothing (the checks are a manual run, see the plan) and the production deploy is what keeps the address on the production build.
 - **M13-02 redirects file (PR #53):** `site/public/_redirects` maps all 28 old-URL map entries 301 to the new routes (sign pages to the flat `/horoskop/<slug>/`, removed transit articles to `/tekstovi/`, old hubs to the new ones). Astro copies `public/` into `dist/` for Cloudflare Workers static assets.
