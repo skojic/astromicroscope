@@ -3,7 +3,7 @@ name: videos-import
 # Weekly: reads the channel feed (M11-01). When a new video appeared, the job opens a pull request from a feature/ branch
 # with auto-merge enabled (D45). The pull request runs `site-ci` like any other (unit tests, build, HTML validation, browser
 # and SEO checks), so the job does not run them itself first. GitHub merges it when `ci-gate` and `branch-name` are green,
-# and that push to main triggers the deploy (site-deploy). The GitHub Actions app is not a bypass actor because this is a
+# and deploy-catchup deploys it within about an hour (a merge made with GITHUB_TOKEN starts no push workflows, D65). The GitHub Actions app is not a bypass actor because this is a
 # personal repository - GitHub only accepts the Actions app as a bypass actor on organisation-owned repositories - so the bot
 # goes through a pull request instead of pushing to main directly (D45). Nothing new in the feed means nothing is committed.
 on:

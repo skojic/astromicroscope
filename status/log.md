@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, what was done, evidence, what is next.
 
+## 2026-12-28
+- **Bot merges were never deployed; fixed (D65).** Srdjan asked whether #88 and #89 were live: they were not. `site-deploy` run 52257839233 was green but skipped #89 (not the newest commit of `main`), and the newest commit (#88, merged by the Actions bot) had no `site-ci` run, like #86 and #87. Deployed by hand (run 52259169669, smoke 30/30): 28 product pages, 124 handbook images and the 13 Gumroad links answer 200, and the new video is on the home and video pages in both languages. New `deploy-catchup.yml` does this by itself every hour. Next: confirm it on the next real bot merge.
+
 ## 2026-12-27
 - **M15: the twelve sign handbooks for 2027 on the site (Filip).** A page per sign in the colour of its cover (`/proizvodi/<znak>-2027/`, `/en/products/<znak>-2027/`): cover, motto, the twelve words of the year, Gorica's letter and task (Serbian), three real pages, what is inside, the other signs and the big guide. The hub is a shelf of all twelve covers; each horoscope sign page offers its own handbook; the home page has a band with the twelve covers; the pop-up asks "Koji si znak?". No price (D50); English says the handbooks are in Serbian. Evidence: build 104 pages, tests 50 pass, html-validate 0, SEO 0 failures, axe 208 views 0 failures, axe on the open pop-up 0. Next: Filip publishes the twelve products on Gumroad (they are drafts) and checks the links; Srdjan reviews (header, home, sign page, D45).
 

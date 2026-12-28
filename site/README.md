@@ -72,6 +72,8 @@ One Worker, one build, one address. There is no preview stage:
 
 Every merge to `main` is a release: `site-ci` must be green (`ci-gate`), and `site-deploy` builds the production build and deploys it to the custom domain, then smoke-tests it. A red smoke test is a failed release. The pull request is where a change is reviewed and checked; there is no per-pull-request preview address any more (D60 replaced the preview stage of D36, D56 and D57).
 
+A merge made by a workflow (video import, Dependabot auto-merge) starts no push workflows on GitHub. `deploy-catchup` looks every hour for a newest commit of `main` without its own `site-ci` run, runs `site-ci` on it and, when green, `site-deploy` (D65).
+
 The smoke test checks that a production address serves the production build: `node scripts/smoke.mjs https://astromicroscope.com`. The Worker's `SITE_ENV` (the same variable at build time) must match the build: `production` on the custom domain, `local` everywhere else; a mismatch answers `/api/*` with 404 `build-not-production`.
 
 ## How work reaches `main`
