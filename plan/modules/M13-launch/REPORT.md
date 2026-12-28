@@ -11,7 +11,7 @@
 
 ## Next step
 **Nothing except the registrar transfer (M13-08, 2026-11-29).** Everything else is done or dropped (Srdjan, 2026-11-07: "delete everything else left as not important except registrar transfer"). The production address serves the production build, every merge deploys itself (D60) and the deploy's smoke test is green; the strict crawl is clean; redirects and the 410 are verified; Search Console and Bing are verified with the sitemap submitted and no security issues (issue #65, Filip).
-**M13-08:** transfer the domain from Hostinger to Cloudflare on 2026-11-29 (unlock, EPP code, ~$11, keep the registrant contact unchanged — ICANN 60-day rule) and add the DNSSEC DS record at the registrar once the transfer is done.
+**M13-08 (not done as of 2026-12-28: the registry still names Hostinger, lock on, no DS record):** transfer the domain from Hostinger to Cloudflare on 2026-11-29 (unlock, EPP code, ~$11, keep the registrant contact unchanged — ICANN 60-day rule) and add the DNSSEC DS record at the registrar once the transfer is done.
 
 ## Done
 - Item, with evidence: the command run and the result line, or a PR link.

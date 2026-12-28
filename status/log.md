@@ -3,6 +3,8 @@
 Newest first. Each entry: date, what was done, evidence, what is next.
 
 ## 2026-12-28
+- **Dependabot alerts 19 to 27 fixed with version overrides (D66).** `npm audit` 5 → 0; the production build is byte-identical before and after, and `svgo` gives the same output on a test SVG and the favicon.
+- **Registrar transfer checked (M13-08): not done.** The `.com` registry (RDAP, 2026-12-28) names Hostinger as registrar, transfer lock on, expiry 2027-10-15, no DS record. The site is not affected. Next: Srdjan or Filip starts it at Hostinger.
 - **Bot merges were never deployed; fixed (D65).** Srdjan asked whether #88 and #89 were live: they were not. `site-deploy` run 52257839233 was green but skipped #89 (not the newest commit of `main`), and the newest commit (#88, merged by the Actions bot) had no `site-ci` run, like #86 and #87. Deployed by hand (run 52259169669, smoke 30/30): 28 product pages, 124 handbook images and the 13 Gumroad links answer 200, and the new video is on the home and video pages in both languages. New `deploy-catchup.yml` does this by itself every hour. Next: confirm it on the next real bot merge.
 
 ## 2026-12-27
