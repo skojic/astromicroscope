@@ -31,14 +31,15 @@ jobs:
           set -euo pipefail
           head_of_main() { gh api "repos/$GH_REPO/commits/main" --jq .sha; }
           # The newest run of workflow $1 on main for commit $sha, started by one of the events $2 (a JSON list). A
-          # cancelled run did nothing, so it does not count.
+          # cancelled run did nothing, so it does not count; nor does a site-deploy run that was told to release another
+          # commit (its title names that commit).
           find_run() {
             gh api "repos/$GH_REPO/actions/workflows/$1/runs?branch=main&head_sha=$sha" \
-              --jq "[.workflow_runs[] | select(.event as \$e | $2 | index(\$e)) | select(.conclusion != \"cancelled\")][0].id // empty"
+              --jq "[.workflow_runs[] | select(.event as \$e | $2 | index(\$e)) | select(.conclusion != \"cancelled\") | select((.display_title | startswith(\"site-deploy \") | not) or .display_title == \"site-deploy $sha\")][0].id // empty"
           }
-          # Start workflow $1 on main and set $run to its run for $sha (empty when main moved in between).
+          # Start workflow $1 on main (further arguments go to gh) and set $run to its run for $sha (empty when main moved in between).
           start() {
-            gh workflow run "$1" --ref main
+            gh workflow run "$1" --ref main "${@:2}"
             for _ in $(seq 1 12); do
               sleep 5
               run="$(find_run "$1" '["workflow_dispatch"]')"
@@ -67,7 +68,10 @@ jobs:
           sha="$(head_of_main)"
           # A push run hands over to site-deploy by itself; a dispatched site-deploy has already released this commit or
           # failed loudly. A dispatched site-ci run is not the end: site-deploy still has to follow it.
-          if [ -n "$(find_run site-ci.yml '["push"]')" ] || [ -n "$(find_run site-deploy.yml '["workflow_dispatch"]')" ]; then
+          # Assigned first, so that a failed lookup stops the job instead of reading as "no run".
+          pushed="$(find_run site-ci.yml '["push"]')"
+          released="$(find_run site-deploy.yml '["workflow_dispatch"]')"
+          if [ -n "$pushed" ] || [ -n "$released" ]; then
             echo "$sha was already handled: nothing to do."
             exit 0
           fi
@@ -87,9 +91,9 @@ jobs:
             exit 1
           fi
 
-          # site-deploy releases the newest commit of main, so it must still be the one that was checked.
+          # site-deploy gets the checked commit and skips the release when main has moved past it.
           if [ "$(head_of_main)" != "$sha" ]; then moved_on; fi
-          start site-deploy.yml
+          start site-deploy.yml -f commit="$sha"
           if [ -z "$run" ]; then moved_on; fi
           # Its result is this job's result: a run started with GITHUB_TOKEN belongs to the bot, not to the owner.
           wait_for "$run"
