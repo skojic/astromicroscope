@@ -1,0 +1,271 @@
+---
+// M15: the page of one sign handbook for 2027 (`/proizvodi/<znak>-2027/`, `/en/products/<znak>-2027/`), one body for
+// both languages. A hero in the colour of the sign, the twelve words of the year, Gorica's letter from page 3 (Serbian
+// page), three real pages, what is inside, a second "Buy", the other eleven signs, the big guide and the terms of
+// purchase (D64). "Buy" is a plain link to Gumroad (no price, D50; no script).
+import { Image, getImage } from 'astro:assets';
+import Page from '../../../layouts/Page.astro';
+import GuideButton from './GuideButton.astro';
+import { t, type Lang } from '../../../i18n/core';
+import { productStrings } from '../../../i18n/products';
+import { PRODUCTS_PATHS, productPath } from '../../../data/products';
+import { handbooks, handbookName } from '../../../data/products.handbooks';
+import { handbookCover, handbookPages, handbookShare } from './handbookImages';
+import guideCover from './u-ritmu-vremena-2027-naslovna.jpg';
+import './prirucnici/colors.css';
+
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const h = handbooks.find((x) => x.id === id);
+if (!h) throw new Error(`Missing handbook: ${id}`);
+const s = (key: Parameters<typeof t<typeof productStrings>>[1]) => t(productStrings, key, lang);
+const fill = (text: string, vars: Record<string, string | number>) =>
+  text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
+const name = h.name[lang];
+const vars = { name, title: h.title[lang], pages: h.pages };
+const title = fill(s('hbPageTitle'), vars);
+const paths = { sr: productPath('sr', id), en: productPath('en', id) };
+const og = await getImage({ src: handbookShare(h.slug), width: 1200, format: 'jpg' });
+const hub = s('hubTitle');
+const months = lang === 'sr'
+  ? ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Jun', 'Jul', 'Avgust', 'Septembar', 'Oktobar', 'Novembar', 'Decembar']
+  : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const pages = handbookPages(h.slug);
+const pageInfo = [s('hbPageWords'), h.drawing[lang], s('hbPageJanuary')];
+const others = handbooks.filter((x) => x.id !== id);
+const inside = lang === 'sr'
+  ? [
+      `Goričino pismo za tebe i „Ti, ukratko“: vladar, element i zadatak za godinu.`,
+      `${h.drawing.sr}: cela 2027. u jednom crtežu, sa obeleženim važnim datumima.`,
+      'Rođendanski grafikon „Kada ti 2027. kuca na vrata?“: nađeš svoj datum rođenja i vidiš kada te godina najviše dotiče.',
+      'Velika slika i tvojih dvanaest polja: šta se gde dešava.',
+      'Posao, ljubav, novac i telo: najbolji periodi, kada pripaziti i po tri pravila.',
+      'Mesec po mesec: reč meseca, kalendar sa važnim danima, savet, upozorenje, zadatak i pitanje za razmišljanje.',
+      'Strane za pisanje i spisak svih važnih datuma, sa klikabilnim sadržajem.',
+    ]
+  : [
+      "Gorica's letter to you and a short portrait: ruler, element and your task for the year.",
+      `${h.drawing.en}: all of 2027 in one drawing, with the key dates marked.`,
+      'A birthday chart: find your date of birth and see when the year touches you most.',
+      'The big picture and your twelve houses: what happens where.',
+      'Work, love, money and body: the best periods, when to be careful, and three rules each.',
+      'Month by month: a word for the month, a calendar of key days, advice, a warning, a task and a question.',
+      'Pages to write on and a list of all the key dates, with a clickable contents page.',
+    ];
+---
+<Page lang={lang} title={title} description={fill(s('hbMeta'), vars).slice(0, 160)} translationKey={`product-${id}`} breadcrumbs={[{ name: hub, url: PRODUCTS_PATHS[lang] }, { name: handbookName(h, lang), url: paths[lang] }]} paths={paths} image={og.src} imageAlt={fill(s('hbCoverAlt'), vars)}>
+  <article class="hb" data-hb={h.slug}>
+    <header class={`hero ink-${h.ink}`}>
+      <div class="container hero-in">
+        <div class="cover">
+          <Image src={handbookCover(h.slug)} alt={fill(s('hbCoverAlt'), vars)} width={440} loading="eager" fetchpriority="high" />
+        </div>
+        <div class="lead">
+          <p class="kicker">{s('hbKicker')}</p>
+          <h1>{handbookName(h, lang)}</h1>
+          <p class="subtitle">{h.title[lang]}</p>
+          <p class="motto">„{h.motto.sr}“{lang === 'en' && <span class="motto-en"> {h.motto.en}</span>}</p>
+          {lang === 'en' && <p class="summary">{h.summaryEn}</p>}
+          <p class="actions">
+            <a class="buy" href={h.gumroadUrl} rel="noopener">{s('hbBuy')}</a>
+            <a class="peek" href="#unutra">{s('hbPeek')} ↓</a>
+          </p>
+          <p class="format">{fill(s('hbFormat'), vars)}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="words" aria-labelledby="hb-words">
+      <div class="container">
+        <h2 id="hb-words">{s('hbWordsTitle')}</h2>
+        <p class="section-intro">{s('hbWordsIntro')}</p>
+        <ol class="word-grid">
+          {h.words.map((w, i) => (
+            <li><span class="month">{months[i]}</span><span class="word" lang="sr-Latn">{w}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {lang === 'sr' && (
+      <section class="letter" aria-labelledby="hb-letter">
+        <div class="container letter-in">
+          <div class="letter-text">
+            <h2 id="hb-letter">{s('hbLetterTitle')}</h2>
+            <p class="greeting">{h.greeting}</p>
+            {h.letter.map((p) => <p>{p}</p>)}
+            <p class="sign">Gorica Vićentijević</p>
+          </div>
+          <aside class="task">
+            <p class="task-title">{s('hbTaskTitle')}</p>
+            <p>{h.task}</p>
+          </aside>
+        </div>
+      </section>
+    )}
+
+    <section class="peek-pages" id="unutra" aria-labelledby="hb-peek">
+      <div class="container">
+        <h2 id="hb-peek">{s('hbPeekTitle')}</h2>
+        <ul class="pages">
+          {pages.map((img, i) => (
+            <li>
+              <figure>
+                <a href={img.src} class="page-link"><Image src={img} alt={fill(s('hbPageAlt'), { ...vars, what: pageInfo[i] })} width={360} loading="lazy" /></a>
+                <figcaption>{pageInfo[i]}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="inside" aria-labelledby="hb-inside">
+      <div class="container inside-in">
+        <div>
+          <h2 id="hb-inside">{s('hbInsideTitle')}</h2>
+          <ul class="inside-list">{inside.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class={`cta ink-${h.ink}`}>
+          <p class="cta-title">{s('hbCtaTitle')}</p>
+          <p>{s('hbCtaText')}</p>
+          <p><a class="buy" href={h.gumroadUrl} rel="noopener">{s('hbBuy')}</a></p>
+          <p class="pair">{s('hbPair')}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="others" aria-labelledby="hb-others">
+      <div class="container">
+        <h2 id="hb-others">{s('hbOthers')}</h2>
+        <ul class="shelf">
+          {others.map((o) => (
+            <li>
+              <a href={productPath(lang, o.id)}>
+                <Image src={handbookCover(o.slug)} alt="" width={160} loading="lazy" />
+                <span class="o-name">{o.name[lang]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="hb-guide">
+      <div class="container guide-in">
+        <Image src={guideCover} alt="" width={150} loading="lazy" class="guide-cover" />
+        <div>
+          <h2 id="hb-guide">{s('hbGuideTitle')}</h2>
+          <p>{s('hbGuideText')}</p>
+          <GuideButton lang={lang} label="promoHeroBtn" />
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="terms" aria-labelledby="hb-terms">
+        <h2 id="hb-terms">{s('termsTitle')}</h2>
+        <p>{s('hbTermsUse')}</p>
+        <p>{s('termsRefund')}</p>
+        <p>{s('hbTermsSeller')}</p>
+      </section>
+    </div>
+  </article>
+</Page>
+<style>
+  .hb { padding-bottom: var(--am-space-8); }
+  h2 { margin: 0 0 var(--am-space-3); }
+  .section-intro { max-width: var(--am-measure); margin: 0 0 var(--am-space-5); line-height: 1.7; }
+
+  /* Hero in the colour of the sign */
+  .hero { background: var(--hb-bg); padding: var(--am-space-8) 0; }
+  .hero.ink-light { color: #fff; }
+  .hero.ink-dark { color: #1c1726; }
+  .hero-in { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: var(--am-space-8); align-items: center; }
+  .cover :global(img) { display: block; width: 100%; height: auto; border-radius: 4px; transform: rotate(-2deg); box-shadow: 0 24px 50px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .06); }
+  .kicker { margin: 0 0 var(--am-space-2); font: var(--am-text-label); letter-spacing: .08em; text-transform: uppercase; }
+  h1 { margin: 0; font: var(--am-text-display); font-size: clamp(2.6rem, 6vw, 4.4rem); color: inherit; }
+  .subtitle { margin: var(--am-space-2) 0 var(--am-space-4); font-family: var(--am-font-serif, serif); font-style: italic; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+  .motto { margin: 0 0 var(--am-space-4); font-size: 1.15rem; line-height: 1.6; max-width: 46ch; }
+  .motto-en { display: block; font-size: .95rem; }
+  .summary { max-width: 52ch; line-height: 1.7; margin: 0 0 var(--am-space-4); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-space-3) var(--am-space-5); margin: var(--am-space-5) 0 var(--am-space-3); }
+  .buy {
+    display: inline-flex; align-items: center; min-height: 52px; padding: 15px 30px; border-radius: var(--am-radius-pill);
+    background: var(--am-midnight); color: #fff; font: var(--am-text-ui); font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .25); transition: transform var(--am-duration-fast) var(--am-ease);
+  }
+  .buy:hover { transform: translateY(-2px); color: #fff; }
+  .ink-light .buy { background: #fff; color: #1c1726; }
+  .ink-light .buy:hover { color: #1c1726; }
+  .peek { color: inherit; font: var(--am-text-ui); text-underline-offset: .2em; }
+  .format { margin: 0; font: var(--am-text-small); }
+
+  /* Twelve words */
+  .words { padding: var(--am-space-8) 0 var(--am-space-6); }
+  .word-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--am-space-3); }
+  @media (max-width: 1100px) { .word-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .word-grid li { padding: var(--am-space-3) var(--am-space-4); border-radius: 10px; background: color-mix(in srgb, var(--hb-bg) 9%, white); border-left: 4px solid var(--hb-accent); }
+  .month { display: block; font: var(--am-text-label); color: #3f3a4a; }
+  .word { display: block; font-family: var(--am-font-serif, serif); font-size: 1.35rem; color: var(--hb-accent); }
+
+  /* Letter */
+  .letter { padding: var(--am-space-6) 0; }
+  .letter-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); gap: var(--am-space-7); align-items: start; }
+  .letter-text p { max-width: var(--am-measure); line-height: 1.8; margin: 0 0 var(--am-space-4); font-family: var(--am-font-serif, serif); font-size: 1.12rem; }
+  .greeting { font-size: 1.4rem !important; color: var(--hb-accent); }
+  .sign { font-style: italic; color: var(--hb-accent); }
+  .task { position: sticky; top: var(--am-space-6); padding: var(--am-space-5); border-radius: 12px; background: var(--hb-accent); color: #fff; }
+  .task p { margin: 0; line-height: 1.65; }
+  .task-title { font: var(--am-text-label); letter-spacing: .06em; text-transform: uppercase; margin-bottom: var(--am-space-2) !important; }
+
+  /* Inner pages */
+  .peek-pages { padding: var(--am-space-6) 0; background: var(--am-bg-alt); }
+  .pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--am-space-6); max-width: 1040px; }
+  figure { margin: 0; }
+  .pages :global(img) { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 10px 26px rgba(14, 20, 80, .16); }
+  figcaption { margin-top: var(--am-space-3); font: var(--am-text-small); color: var(--am-muted); }
+
+  /* Inside + second CTA */
+  .inside { padding: var(--am-space-7) 0; }
+  .inside-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: var(--am-space-7); align-items: start; }
+  .inside-list { margin: 0; padding: 0; list-style: none; max-width: var(--am-measure); }
+  .inside-list li { position: relative; padding-left: 28px; margin-bottom: var(--am-space-3); line-height: 1.7; }
+  .inside-list li::before { content: '✦'; position: absolute; left: 0; top: 0; color: var(--hb-accent); }
+  .cta { padding: var(--am-space-6); border-radius: 16px; background: var(--hb-bg); }
+  .cta.ink-light { color: #fff; }
+  .cta.ink-dark { color: #1c1726; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+  .cta p { margin: 0 0 var(--am-space-4); line-height: 1.65; }
+  .cta-title { font-family: var(--am-font-serif, serif); font-size: 1.6rem; }
+  .pair { font: var(--am-text-small); margin: 0 !important; }
+
+  /* Other signs */
+  .others { padding: var(--am-space-6) 0; }
+  .shelf { list-style: none; margin: 0; padding: 0 0 var(--am-space-3); display: grid; grid-auto-flow: column; grid-auto-columns: 98px; gap: var(--am-space-4); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .shelf li { scroll-snap-align: start; }
+  .shelf a { display: block; text-decoration: none; color: var(--am-ink); text-align: center; }
+  .shelf :global(img) { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 14px rgba(0, 0, 0, .18); transition: transform var(--am-duration-fast) var(--am-ease); }
+  .shelf a:hover :global(img) { transform: translateY(-4px); }
+  .o-name { display: block; margin-top: var(--am-space-2); font: var(--am-text-small); }
+
+  /* Big guide */
+  .guide { margin: var(--am-space-5) 0 var(--am-space-7); background: var(--am-midnight); color: var(--am-sky-text); }
+  .guide-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--am-space-6); align-items: center; padding: var(--am-space-6) 0; }
+  .guide :global(.guide-cover) { width: 120px; height: auto; border-radius: 3px; transform: rotate(-3deg); box-shadow: 0 12px 28px rgba(0, 0, 0, .45); }
+  .guide h2 { color: #fff; }
+  .guide p { max-width: 60ch; line-height: 1.7; margin: 0 0 var(--am-space-4); }
+
+  .terms { padding: var(--am-space-5); border-radius: var(--am-radius-card); background: var(--am-bg-alt); border: 1px solid var(--am-line); max-width: var(--am-measure); }
+  .terms h2 { font: var(--am-text-ui); font-size: 1.1rem; }
+  .terms p { margin: 0 0 var(--am-space-3); font-size: .95rem; line-height: 1.6; }
+
+  @media (max-width: 860px) {
+    .hero-in, .letter-in, .inside-in { grid-template-columns: 1fr; gap: var(--am-space-6); }
+    .cover { max-width: 240px; }
+    .task { position: static; }
+    .pages { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--am-space-3); }
+    .pages li { scroll-snap-align: start; }
+  }
+  @media (max-width: 520px) { .guide-in { grid-template-columns: 1fr; } .hero { padding: var(--am-space-6) 0; } }
+</style>
